@@ -1,0 +1,68 @@
+{
+  "author": "Mustapha AARAB",
+  "seed": 45,
+  "max_depth": 6,
+  "python": "3.11.15",
+  "dataset_sha256": "ee2a5c9d8daf3aed0d91c4d883a84ebb77d271447bebc0f0c80aafb0f288ceab",
+  "filtered_rows": 9988,
+  "train_rows": 7990,
+  "test_rows": 1998,
+  "train_class_counts": [
+    6361,
+    1629
+  ],
+  "test_class_counts": [
+    1591,
+    407
+  ],
+  "models": [
+    {
+      "approach": "without-imbalance",
+      "f1_train": 0.5575554625366262,
+      "f1_validation": 0.5263157894736842,
+      "training_rows": 7990,
+      "confusion_matrix": [
+        [
+          1564,
+          27
+        ],
+        [
+          252,
+          155
+        ]
+      ]
+    },
+    {
+      "approach": "with-class-weights",
+      "f1_train": 0.6213093709884467,
+      "f1_validation": 0.5981688708036622,
+      "training_rows": 7990,
+      "confusion_matrix": [
+        [
+          1309,
+          282
+        ],
+        [
+          113,
+          294
+        ]
+      ]
+    },
+    {
+      "approach": "with-SMOTE",
+      "f1_train": 0.8036084359380714,
+      "f1_validation": 0.5989583333333334,
+      "training_rows": 10813,
+      "confusion_matrix": [
+        [
+          1460,
+          131
+        ],
+        [
+          177,
+          230
+        ]
+      ]
+    }
+  ]
+}
