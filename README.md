@@ -55,10 +55,38 @@ avec `metrics.txt`, `metrics.json` et `report.md`. Les modèles ne sont pas sér
 
 ## Expérimentation et compte rendu
 
-L'expérience compare `max_depth=6` à la référence `max_depth=10` dans une pull
-request. La décision sera fondée sur les rapports CML obtenus sur GitHub.
-Le compte rendu complété et les captures seront ajoutés dans `docs/` après
-vérification du pipeline.
+Les exécutions locales et les rapports CML donnent les F1 suivants :
+
+| Approche | Entraînement profondeur 10 | Validation profondeur 10 | Entraînement profondeur 6 | Validation profondeur 6 |
+| --- | ---: | ---: | ---: | ---: |
+| without-imbalance | 68,86 % | 57,45 % | 55,76 % | 52,63 % |
+| with-class-weights | 78,61 % | **62,35 %** | 62,13 % | 59,82 % |
+| with-SMOTE | 87,67 % | 60,97 % | 80,36 % | 59,90 % |
+
+La [PR n° 1](https://github.com/mustapha005/TP-3-CI-CD-pour-le-Machine-Learning-GitHub-Actions-CML/pull/1)
+est fermée sans fusion. La profondeur 6 réduit les écarts entre entraînement et
+validation, mais diminue tous les F1 de validation. `main` conserve donc la
+profondeur 10. La pondération des classes obtient le meilleur F1 de validation
+sur ce découpage. Une validation croisée et un test final indépendant restent
+nécessaires avant une utilisation en production.
+
+- [Rapport PDF complété](docs/CompteRendu_TP3_AARAB_Mustapha.pdf)
+- [Version Word modifiable](docs/CompteRendu_TP3_AARAB_Mustapha.docx)
+- [Les cinq captures et leurs sources](docs/Captures.md)
+- [Mesures exactes et provenance](docs/results/evidence.json)
+- [CML de référence](https://github.com/mustapha005/TP-3-CI-CD-pour-le-Machine-Learning-GitHub-Actions-CML/commit/7aadc6a38d89b3a9d214c8e07f3c80af8a5d4eb0#commitcomment-212462962)
+- [CML dans la PR](https://github.com/mustapha005/TP-3-CI-CD-pour-le-Machine-Learning-GitHub-Actions-CML/pull/1#issuecomment-7277572410)
+
+Le [run de référence](https://github.com/mustapha005/TP-3-CI-CD-pour-le-Machine-Learning-GitHub-Actions-CML/actions/runs/46412445689)
+a réussi en 46 s. L'étape d'installation et d'entraînement est la plus longue
+(27 s). Le [run de la PR](https://github.com/mustapha005/TP-3-CI-CD-pour-le-Machine-Learning-GitHub-Actions-CML/actions/runs/46412718174)
+a également réussi. Les résultats locaux utilisent Python 3.11.15 ; le runner
+utilisait Python 3.11.18, avec les mêmes dépendances principales fixées.
+
+![Pipeline GitHub Actions terminé](docs/screenshots/03-github-actions.png)
+
+Les sorties à la racine restent ignorées par Git. Les fichiers dans `docs/results`
+sont les instantanés des mesures documentées, conservés pour vérifier le rapport.
 
 ## Références
 

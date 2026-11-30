@@ -1,0 +1,160 @@
+{
+  "author": "Mustapha AARAB",
+  "repository": "https://github.com/mustapha005/TP-3-CI-CD-pour-le-Machine-Learning-GitHub-Actions-CML",
+  "dataset_sha256": "ee2a5c9d8daf3aed0d91c4d883a84ebb77d271447bebc0f0c80aafb0f288ceab",
+  "baseline": {
+    "commit": "7aadc6a38d89b3a9d214c8e07f3c80af8a5d4eb0",
+    "run_id": 46412445689,
+    "job": {
+      "id": 141826527912,
+      "url": "https://github.com/mustapha005/TP-3-CI-CD-pour-le-Machine-Learning-GitHub-Actions-CML/actions/runs/46412445689/job/141826527912",
+      "conclusion": "success",
+      "started_at": "2026-11-30T11:46:58Z",
+      "completed_at": "2026-11-30T11:47:44Z",
+      "duration_seconds": 46.0,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success",
+          "duration_seconds": 1.0
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "conclusion": "success",
+          "duration_seconds": 1.0
+        },
+        {
+          "name": "Run iterative/setup-cml@v2",
+          "conclusion": "success",
+          "duration_seconds": 5.0
+        },
+        {
+          "name": "Train model & produce metrics",
+          "conclusion": "success",
+          "duration_seconds": 27.0
+        },
+        {
+          "name": "Generate Report",
+          "conclusion": "success",
+          "duration_seconds": 3.0
+        },
+        {
+          "name": "Archive metrics and confusion matrices",
+          "conclusion": "success",
+          "duration_seconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "conclusion": "success",
+          "duration_seconds": 4.0
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0.0
+        }
+      ]
+    },
+    "cml_comment": "https://github.com/mustapha005/TP-3-CI-CD-pour-le-Machine-Learning-GitHub-Actions-CML/commit/7aadc6a38d89b3a9d214c8e07f3c80af8a5d4eb0#commitcomment-212462962"
+  },
+  "experiment": {
+    "commit": "352e6fffe817c9c971a40ea03032c7766972b62f",
+    "run_id": 46412718174,
+    "job": {
+      "id": 141827461627,
+      "url": "https://github.com/mustapha005/TP-3-CI-CD-pour-le-Machine-Learning-GitHub-Actions-CML/actions/runs/46412718174/job/141827461627",
+      "conclusion": "success",
+      "started_at": "2026-11-30T11:48:47Z",
+      "completed_at": "2026-11-30T11:49:25Z",
+      "duration_seconds": 38.0,
+      "steps": [
+        {
+          "name": "Set up job",
+          "conclusion": "success",
+          "duration_seconds": 1.0
+        },
+        {
+          "name": "Run actions/checkout@v7",
+          "conclusion": "success",
+          "duration_seconds": 1.0
+        },
+        {
+          "name": "Run actions/setup-python@v7",
+          "conclusion": "success",
+          "duration_seconds": 1.0
+        },
+        {
+          "name": "Run iterative/setup-cml@v2",
+          "conclusion": "success",
+          "duration_seconds": 6.0
+        },
+        {
+          "name": "Train model & produce metrics",
+          "conclusion": "success",
+          "duration_seconds": 22.0
+        },
+        {
+          "name": "Generate Report",
+          "conclusion": "success",
+          "duration_seconds": 3.0
+        },
+        {
+          "name": "Archive metrics and confusion matrices",
+          "conclusion": "success",
+          "duration_seconds": 1.0
+        },
+        {
+          "name": "Post Run actions/setup-python@v7",
+          "conclusion": "success",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "Post Run actions/checkout@v7",
+          "conclusion": "success",
+          "duration_seconds": 0.0
+        },
+        {
+          "name": "Complete job",
+          "conclusion": "success",
+          "duration_seconds": 0.0
+        }
+      ]
+    },
+    "cml_comment": "https://github.com/mustapha005/TP-3-CI-CD-pour-le-Machine-Learning-GitHub-Actions-CML/pull/1#issuecomment-7277572410",
+    "pull_request": 1,
+    "decision": "closed_without_merge"
+  },
+  "verification": "Local F1 values agree with published CML reports to two decimal places. F1 values independently recomputed from confusion matrices.",
+  "screenshots": [
+    {
+      "file": "docs/screenshots/01-execution-locale.png",
+      "sha256": "3e439a8d6fe48b43fe8ef9ede64ca0dcd69def57e500c785147090b120d04526"
+    },
+    {
+      "file": "docs/screenshots/02-depot-github.png",
+      "sha256": "341b21ae525c8108cf10c498dc05ba649c95fe62beff307132e866e738c46572"
+    },
+    {
+      "file": "docs/screenshots/03-github-actions.png",
+      "sha256": "8507bdd5e3fab3e8c0bd22ae5fc1b3f3c56297d281a0903328f9d0c4e692430c"
+    },
+    {
+      "file": "docs/screenshots/04-rapport-cml-main.png",
+      "sha256": "1ef064d551a0b86d49decd56cda7d3e21a9af969bd5bdda0c981ef87c36207dc"
+    },
+    {
+      "file": "docs/screenshots/05-rapport-cml-pr.png",
+      "sha256": "738ba184a230cdbadb08c8af7bf623615e5d44d3832cbdab5be3bee365aec450"
+    }
+  ]
+}
