@@ -23,7 +23,7 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 
 SEED = 45
-MAX_DEPTH = 10
+MAX_DEPTH = 6
 DATA_PATH = Path(__file__).with_name("dataset.csv")
 
 
