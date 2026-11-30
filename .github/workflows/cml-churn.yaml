@@ -1,0 +1,47 @@
+name: churn-cml
+on: [push]
+
+# CML needs commit comments and pull request comments, without write-all.
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+      - uses: iterative/setup-cml@v2
+
+      - name: Train model & produce metrics
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python script.py
+
+      - name: Generate Report
+        env:
+          REPO_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "## Metrics" > report.md
+          echo "Mustapha AARAB - TP3 MLOps" >> report.md
+          echo "" >> report.md
+          awk 'NR%4{print "    " $0}{print ""}' metrics.txt >> report.md
+          cml comment create report.md
+
+      - name: Archive metrics and confusion matrices
+        uses: actions/upload-artifact@v7
+        with:
+          name: churn-results-${{ github.sha }}
+          path: |
+            metrics.txt
+            metrics.json
+            conf_matrix.png
+            report.md
+          if-no-files-found: error
+          retention-days: 30
